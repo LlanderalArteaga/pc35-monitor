@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141D">
+  <meta name="description" content="Monitor académico de la Práctica 3.5.">
+  <title>Monitor | Práctica 3.5</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/monitor.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/monitor.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al monitor</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Información del monitor">
+      <a class="brand" href="index.html" aria-label="Aula Conversacional, Monitor">
+        <span class="brand-mark" aria-hidden="true">IA</span>
+        <span><strong>Aula Conversacional</strong><small>Práctica 3.5</small></span>
+      </a>
+      <div class="demo-card"><strong>DEMO académica</strong><p>Las métricas corresponden a conversaciones ficticias compartidas. No hay privacidad entre visitantes.</p></div>
+      <div class="connection-card">
+        <span class="section-label">API REST</span>
+        <p class="connection-state"><span class="status-dot" id="rest-dot"></span><span id="rest-status" role="status" aria-live="polite">Esperando conexión</span></p>
+        <span class="section-label">WebSocket</span>
+        <p class="connection-state"><span class="status-dot" id="ws-dot"></span><span id="ws-status" role="status" aria-live="polite">Conectando…</span></p>
+      </div>
+      <div class="sidebar-note">Los eventos WebSocket avisan de cambios. Las cifras siempre se vuelven a consultar por REST.</div>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">PLATAFORMA CONVERSACIONAL CON IA · PRÁCTICA 3.5</span><h1>Monitor</h1><p class="subtitle">Actividad de la plataforma en tiempo real</p></div>
+        <div class="topbar-actions"><span class="provisional-badge">VERSIÓN PROVISIONAL</span><button class="refresh-button" id="refresh" type="button"><span aria-hidden="true">↻</span> Actualizar</button></div>
+      </header>
+      <section class="notice" id="notice" role="status" aria-live="polite">Conectando con el servicio para cargar métricas reales…</section>
+
+      <section class="metrics-grid" aria-label="Métricas generales">
+        <article class="metric-card"><span class="metric-label">Conversaciones</span><strong class="metric-value" id="total-conversations">—</strong><span class="metric-foot">Total registrado</span></article>
+        <article class="metric-card"><span class="metric-label">Mensajes</span><strong class="metric-value" id="total-messages">—</strong><span class="metric-foot">Preguntas y respuestas</span></article>
+        <article class="metric-card"><span class="metric-label">Preguntas</span><strong class="metric-value" id="total-questions">—</strong><span class="metric-foot">Mensajes de usuario</span></article>
+        <article class="metric-card"><span class="metric-label">Respuestas</span><strong class="metric-value" id="total-answers">—</strong><span class="metric-foot">Mensajes del asistente</span></article>
+      </section>
+
+      <section class="panel activity-panel" aria-labelledby="activity-title">
+        <div class="panel-heading"><div><span class="eyebrow">DATOS UTC</span><h2 id="activity-title">Actividad diaria</h2></div><span class="updated-at" id="updated-at">Sin actualización</span></div>
+        <div id="activity-chart" class="activity-chart" role="img" aria-label="Gráfica de mensajes por día"></div>
+        <div id="activity-empty" class="empty-state" hidden>No hay actividad diaria disponible desde el servicio.</div>
+        <div class="legend"><span><i class="legend-messages"></i>Mensajes</span><span><i class="legend-questions"></i>Preguntas</span><span><i class="legend-answers"></i>Respuestas</span></div>
+      </section>
+
+      <section class="panel events-panel" aria-labelledby="events-title">
+        <div class="panel-heading"><div><span class="eyebrow">NOTIFICACIONES</span><h2 id="events-title">Eventos recientes</h2></div><span class="live-label"><i class="live-dot"></i> WebSocket</span></div>
+        <p class="events-help">Al recibir un evento, el Monitor actualiza las métricas consultando REST. El evento no contiene el texto de la conversación.</p>
+        <ol id="events-list" class="events-list" aria-live="polite"><li class="event-empty">Aún no se reciben eventos en esta sesión.</li></ol>
+      </section>
+      <footer class="footer-note">Versión provisional para GitHub Pages · No introduzcas información personal o sensible.</footer>
+    </main>
+  </div>
+</body>
+</html>

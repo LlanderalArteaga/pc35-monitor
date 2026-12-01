@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+aws-credentials*
+.DS_Store
+Thumbs.db
+.vscode/
