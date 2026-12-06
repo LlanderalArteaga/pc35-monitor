@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10141d">
-  <meta name="description" content="Monitor académico de estadísticas conversacionales y actividad WebSocket.">
+  <meta name="description" content="Monitor de Aula Conversacional para estadísticas y actividad WebSocket de la Práctica 3.5.">
   <title>Monitor | Aula Conversacional</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/monitor.css">
@@ -17,14 +17,12 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <span><strong>Aula</strong><small>Conversacional</small></span>
       </a>
-      <div class="sidebar-label">ESPACIO ACADÉMICO</div>
       <nav class="side-nav">
         <a class="nav-link active" href="#resumen"><span aria-hidden="true">▦</span> Resumen</a>
         <a class="nav-link" href="#conversaciones"><span aria-hidden="true">▤</span> Conversaciones</a>
         <a class="nav-link" href="#actividad"><span aria-hidden="true">⌁</span> Actividad diaria</a>
       </nav>
       <div class="sidebar-spacer"></div>
-      <div class="demo-card"><span class="demo-dot" aria-hidden="true"></span><div><strong>DEMO académica</strong><p>Las conversaciones son ficticias y compartidas.</p></div></div>
       <div class="sidebar-foot">Práctica 3.5 <span>·</span> Solo lectura</div>
     </aside>
 
@@ -57,7 +55,7 @@
       </section>
 
       <section id="conversaciones" class="panel conversations-panel" aria-labelledby="conversations-heading">
-        <div class="panel-heading conversation-heading"><div><div class="eyebrow">DATOS DEMO COMPARTIDOS</div><h2 id="conversations-heading">Conversaciones</h2></div><span id="conversation-count" class="count-badge">—</span></div>
+        <div class="panel-heading conversation-heading"><div><h2 id="conversations-heading">Conversaciones</h2></div><span id="conversation-count" class="count-badge">—</span></div>
         <div class="filters" aria-label="Filtros de conversaciones">
           <label>Tema<select id="topic-filter"><option value="">Todos los temas</option></select></label>
           <label>Desde<input id="date-from" type="date"></label>
@@ -79,7 +77,7 @@
       </section>
 
       <section class="panel events-panel" aria-labelledby="events-heading"><div class="panel-heading"><div><div class="eyebrow">WEBSOCKET</div><h2 id="events-heading">Actividad reciente</h2></div><span class="muted-label">Sesión actual · no es historial persistente</span></div><div id="event-list" class="event-list" aria-live="polite"><div class="event-empty">Aún no se reciben eventos en esta sesión.</div></div></section>
-      <footer class="page-footer">Aula Conversacional · Práctica 3.5 <span>•</span> Datos de demostración ficticios y compartidos</footer>
+      <footer class="page-footer">Aula Conversacional · Práctica 3.5 <span>•</span> Solo lectura</footer>
     </main>
   </div>
 </body>
