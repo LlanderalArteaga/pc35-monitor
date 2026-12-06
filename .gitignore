@@ -9,3 +9,10 @@ aws-credentials*
 .DS_Store
 Thumbs.db
 .vscode/
+node_modules/
+*.zip
+*.sql
+dist/
+respaldos/
+backups/
+!*.env.example

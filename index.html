@@ -3,59 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10141D">
-  <meta name="description" content="Monitor académico de la Práctica 3.5.">
-  <title>Monitor | Práctica 3.5</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/monitor.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/monitor.js" defer></script>
+  <meta name="theme-color" content="#10141d">
+  <meta name="description" content="Monitor académico de estadísticas conversacionales y actividad WebSocket.">
+  <title>Monitor | Aula Conversacional</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/monitor.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al monitor</a>
-  <div class="shell">
-    <aside class="sidebar" aria-label="Información del monitor">
-      <a class="brand" href="index.html" aria-label="Aula Conversacional, Monitor">
-        <span class="brand-mark" aria-hidden="true">IA</span>
-        <span><strong>Aula Conversacional</strong><small>Práctica 3.5</small></span>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Aula Conversacional, inicio">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><strong>Aula</strong><small>Conversacional</small></span>
       </a>
-      <div class="demo-card"><strong>DEMO académica</strong><p>Las métricas corresponden a conversaciones ficticias compartidas. No hay privacidad entre visitantes.</p></div>
-      <div class="connection-card">
-        <span class="section-label">API REST</span>
-        <p class="connection-state"><span class="status-dot" id="rest-dot"></span><span id="rest-status" role="status" aria-live="polite">Esperando conexión</span></p>
-        <span class="section-label">WebSocket</span>
-        <p class="connection-state"><span class="status-dot" id="ws-dot"></span><span id="ws-status" role="status" aria-live="polite">Conectando…</span></p>
-      </div>
-      <div class="sidebar-note">Los eventos WebSocket avisan de cambios. Las cifras siempre se vuelven a consultar por REST.</div>
+      <div class="sidebar-label">ESPACIO ACADÉMICO</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#resumen"><span aria-hidden="true">▦</span> Resumen</a>
+        <a class="nav-link" href="#conversaciones"><span aria-hidden="true">▤</span> Conversaciones</a>
+        <a class="nav-link" href="#actividad"><span aria-hidden="true">⌁</span> Actividad diaria</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="demo-card"><span class="demo-dot" aria-hidden="true"></span><div><strong>DEMO académica</strong><p>Las conversaciones son ficticias y compartidas.</p></div></div>
+      <div class="sidebar-foot">Práctica 3.5 <span>·</span> Solo lectura</div>
     </aside>
 
-    <main id="main" class="main">
+    <main id="inicio" class="main-content">
       <header class="topbar">
-        <div><span class="eyebrow">PLATAFORMA CONVERSACIONAL CON IA · PRÁCTICA 3.5</span><h1>Monitor</h1><p class="subtitle">Actividad de la plataforma en tiempo real</p></div>
-        <div class="topbar-actions"><span class="provisional-badge">VERSIÓN PROVISIONAL</span><button class="refresh-button" id="refresh" type="button"><span aria-hidden="true">↻</span> Actualizar</button></div>
+        <div class="page-heading"><div class="eyebrow">PRÁCTICA 3.5</div><h1>Monitor de actividad</h1><p>Estadísticas y conversaciones de la plataforma</p></div>
+        <div class="top-actions">
+          <div class="connection-stack" aria-live="polite">
+            <span class="status-line"><span id="rest-indicator" class="status-dot state-loading"></span><span id="rest-status">REST · Conectando</span></span>
+            <span class="status-line secondary"><span id="ws-indicator" class="status-dot state-loading"></span><span id="ws-status">WebSocket · Conectando</span></span>
+          </div>
+          <button id="refresh-button" class="button button-primary" type="button"><span aria-hidden="true">↻</span> Actualizar</button>
+        </div>
       </header>
-      <section class="notice" id="notice" role="status" aria-live="polite">Conectando con el servicio para cargar métricas reales…</section>
 
-      <section class="metrics-grid" aria-label="Métricas generales">
-        <article class="metric-card"><span class="metric-label">Conversaciones</span><strong class="metric-value" id="total-conversations">—</strong><span class="metric-foot">Total registrado</span></article>
-        <article class="metric-card"><span class="metric-label">Mensajes</span><strong class="metric-value" id="total-messages">—</strong><span class="metric-foot">Preguntas y respuestas</span></article>
-        <article class="metric-card"><span class="metric-label">Preguntas</span><strong class="metric-value" id="total-questions">—</strong><span class="metric-foot">Mensajes de usuario</span></article>
-        <article class="metric-card"><span class="metric-label">Respuestas</span><strong class="metric-value" id="total-answers">—</strong><span class="metric-foot">Mensajes del asistente</span></article>
+      <div id="global-alert" class="alert" role="status" aria-live="polite" hidden></div>
+      <section id="resumen" class="section-block" aria-labelledby="summary-heading">
+        <div class="section-title-row"><div><div class="eyebrow">VISTA GENERAL</div><h2 id="summary-heading">Resumen</h2></div><div class="updated-label">Última actualización <time id="last-updated">—</time></div></div>
+        <div class="kpi-grid" aria-live="polite">
+          <article class="kpi-card"><div class="kpi-top"><span>Conversaciones</span><span class="kpi-icon blue" aria-hidden="true">▤</span></div><strong id="kpi-conversations" class="kpi-value">—</strong><small>Total registrado</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Mensajes</span><span class="kpi-icon violet" aria-hidden="true">☷</span></div><strong id="kpi-messages" class="kpi-value">—</strong><small>Preguntas y respuestas</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Preguntas</span><span class="kpi-icon cyan" aria-hidden="true">↗</span></div><strong id="kpi-questions" class="kpi-value">—</strong><small>Mensajes de usuario</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Respuestas</span><span class="kpi-icon green" aria-hidden="true">↙</span></div><strong id="kpi-answers" class="kpi-value">—</strong><small>Mensajes del asistente</small></article>
+        </div>
       </section>
 
-      <section class="panel activity-panel" aria-labelledby="activity-title">
-        <div class="panel-heading"><div><span class="eyebrow">DATOS UTC</span><h2 id="activity-title">Actividad diaria</h2></div><span class="updated-at" id="updated-at">Sin actualización</span></div>
-        <div id="activity-chart" class="activity-chart" role="img" aria-label="Gráfica de mensajes por día"></div>
-        <div id="activity-empty" class="empty-state" hidden>No hay actividad diaria disponible desde el servicio.</div>
-        <div class="legend"><span><i class="legend-messages"></i>Mensajes</span><span><i class="legend-questions"></i>Preguntas</span><span><i class="legend-answers"></i>Respuestas</span></div>
+      <section class="chart-grid" aria-label="Gráficas de actividad">
+        <article id="actividad" class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">TENDENCIA</div><h2>Actividad diaria <span class="utc-tag">UTC</span></h2></div><span id="activity-range" class="muted-label">Datos disponibles en API</span></div><div id="activity-chart" class="chart-area" role="region" aria-label="Gráfica y datos tabulares de actividad diaria; las fechas se muestran en UTC"><div class="chart-empty">Cargando actividad…</div></div><div id="activity-legend" class="legend"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">DISTRIBUCIÓN</div><h2>Conversaciones por tema</h2></div></div><div id="topics-chart" class="topic-chart" aria-live="polite"><div class="chart-empty">Cargando temas…</div></div></article>
       </section>
 
-      <section class="panel events-panel" aria-labelledby="events-title">
-        <div class="panel-heading"><div><span class="eyebrow">NOTIFICACIONES</span><h2 id="events-title">Eventos recientes</h2></div><span class="live-label"><i class="live-dot"></i> WebSocket</span></div>
-        <p class="events-help">Al recibir un evento, el Monitor actualiza las métricas consultando REST. El evento no contiene el texto de la conversación.</p>
-        <ol id="events-list" class="events-list" aria-live="polite"><li class="event-empty">Aún no se reciben eventos en esta sesión.</li></ol>
+      <section id="conversaciones" class="panel conversations-panel" aria-labelledby="conversations-heading">
+        <div class="panel-heading conversation-heading"><div><div class="eyebrow">DATOS DEMO COMPARTIDOS</div><h2 id="conversations-heading">Conversaciones</h2></div><span id="conversation-count" class="count-badge">—</span></div>
+        <div class="filters" aria-label="Filtros de conversaciones">
+          <label>Tema<select id="topic-filter"><option value="">Todos los temas</option></select></label>
+          <label>Desde<input id="date-from" type="date"></label>
+          <label>Hasta<input id="date-to" type="date"></label>
+          <label class="search-field">Buscar en páginas cargadas<input id="conversation-search" type="search" placeholder="Título o tema" autocomplete="off"></label>
+          <button id="apply-filters" class="button button-subtle" type="button">Aplicar filtros</button>
+          <button id="clear-filters" class="button button-subtle" type="button">Limpiar filtros</button>
+        </div>
+        <p id="search-scope" class="search-scope">Las fechas Desde/Hasta se interpretan como fechas UTC, según el contrato de la API. La búsqueda se limita a las páginas cargadas; tema y fechas se filtran en el servidor.</p>
+        <div class="conversation-layout">
+          <div class="list-column">
+            <div id="conversation-rows" class="conversation-list" aria-label="Conversaciones cargadas"><div class="table-state">Cargando conversaciones…</div></div>
+            <div class="list-footer"><span id="list-page-status" class="muted-label">—</span><button id="load-more-conversations" class="button button-subtle" type="button" hidden>Cargar más</button></div>
+          </div>
+          <aside id="conversation-detail" class="detail-panel" aria-label="Detalle de conversación" aria-live="polite">
+            <div class="detail-empty"><span class="empty-icon" aria-hidden="true">☷</span><h3>Selecciona una conversación</h3><p>El historial aparecerá aquí. Este Monitor no permite editar ni enviar mensajes.</p></div>
+          </aside>
+        </div>
       </section>
-      <footer class="footer-note">Versión provisional para GitHub Pages · No introduzcas información personal o sensible.</footer>
+
+      <section class="panel events-panel" aria-labelledby="events-heading"><div class="panel-heading"><div><div class="eyebrow">WEBSOCKET</div><h2 id="events-heading">Actividad reciente</h2></div><span class="muted-label">Sesión actual · no es historial persistente</span></div><div id="event-list" class="event-list" aria-live="polite"><div class="event-empty">Aún no se reciben eventos en esta sesión.</div></div></section>
+      <footer class="page-footer">Aula Conversacional · Práctica 3.5 <span>•</span> Datos de demostración ficticios y compartidos</footer>
     </main>
   </div>
 </body>

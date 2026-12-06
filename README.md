@@ -1,32 +1,23 @@
-# pc35-monitor · entrega provisional
+# pc35-monitor | Práctica 3.5
 
-Monitor estático en español de México, con el tema oscuro del Chat. El diseño es provisional y no usa frameworks ni dependencias externas.
+Monitor web estático, independiente y de solo lectura para GitHub Pages. Muestra estadísticas y conversaciones DEMO compartidas; no envía ni edita mensajes.
 
-## Publicación independiente
+## Sitio
 
-Esta carpeta está preparada para ser la raíz del repositorio `pc35-monitor`. Contiene `index.html` en la raíz y usa únicamente rutas relativas para sus archivos propios. No se publicó ni se creó un repositorio automáticamente.
+- GitHub Pages: https://llanderalarteaga.github.io/pc35-monitor/
+- API REST pública: https://q5jb2gm1x6.execute-api.us-east-1.amazonaws.com
+- WebSocket DEMO: wss://425e3qj3pk.execute-api.us-east-1.amazonaws.com/test
 
-## Datos y conexión
+La API REST es la fuente de verdad para las métricas. Los eventos `conversation.created`, `message.created` y `message.completed` solo disparan resincronización REST. La entrega WebSocket es best-effort; no se garantiza exactly-once. El evento `message.error` no se difunde y se detecta mediante REST.
 
-- REST: estadísticas reales desde `GET /monitor/stats` en el API HTTP existente.
-- WebSocket: conexión a la etapa `test` existente.
-- Al recibir `conversation.created`, `message.created` o `message.completed`, el Monitor deduplica por `event_id` y vuelve a consultar las estadísticas por REST.
-- Las métricas muestran guiones cuando el servicio no responde; nunca se sustituyen con datos de ejemplo.
-- No se envían claves ni credenciales desde el navegador.
+## Uso local
 
-El API HTTP permite métricas públicas DEMO. Las conversaciones son compartidas entre visitantes y no deben contener información personal o sensible. CORS no autentica al usuario ni evita abuso.
+Desde esta carpeta, ejecutar `py -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/.
 
-## Probar en local
+## Privacidad y seguridad
 
-Desde PowerShell, en la raíz del proyecto:
+Es una DEMO pública con conversaciones ficticias compartidas entre visitantes. No introducir información personal o sensible. El sitio no contiene credenciales; consulta únicamente rutas públicas de lectura y no se conecta directamente a MySQL, Lambda, n8n ni OpenAI. CORS no autentica ni evita abuso.
 
-```powershell
-Set-Location .\entrega_publica\monitor
-py -m http.server 8001 --bind 127.0.0.1
-```
+## Limitaciones conocidas
 
-Abre `http://127.0.0.1:8001/`. Esta prueba consume una consulta REST y abre la conexión WebSocket; usa red móvil con moderación. Para detener el servidor, `Ctrl+C`.
-
-## Pendiente para GitHub Pages
-
-Al publicar, configura CORS en API Gateway con el origen exacto asignado al sitio GitHub Pages. La configuración CORS actual del backend debe verificarse antes de publicar desde ese dominio. No cambiar las URLs ni colocar secretos en archivos públicos.
+La actividad reciente de WebSocket solo existe en memoria durante la sesión. La búsqueda de título/tema se limita a las páginas cargadas. La paginación usa los cursores de la API. La reconexión y los eventos perdidos se recuperan mediante consultas REST periódicas. Aún están pendientes la validación manual de paginación, accesibilidad, móvil, reconexión y recepción de eventos nuevos desde el Monitor definitivo.
